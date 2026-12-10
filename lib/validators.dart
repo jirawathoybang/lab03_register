@@ -8,15 +8,23 @@
 
 // TODO(Step 1) · AC1: empty → 'Required' · longer than 50 → 'Max 50 characters'
 String? validateName(String? value) {
-  return null; // placeholder
+  final text = value?.trim() ?? '';
+  if (text.isEmpty) return 'Required';
+  if (text.length > 50) return 'Max 50 characters';
+  return null;
 }
 
 // TODO(Step 1) · AC3: empty → 'Required' · not only digits → 'Digits only'
 // (use RegExp(r'^\d+$').hasMatch(text)) · length not 7–10 → 'Must be 7–10 digits'
-String? validateStudentId(String? value) {
-  return null; // placeholder
-}
+final _digits = RegExp(r'^\d+$');
 
+String? validateStudentId(String? value) {
+  final text = value?.trim() ?? '';
+  if (text.isEmpty) return 'Required';
+  if (!_digits.hasMatch(text)) return 'Digits only';
+  if (text.length < 7 || text.length > 10) return 'Must be 7–10 digits';
+  return null;
+}
 // TODO(Step 2) · AC4: empty → 'Required' · does not match
 // RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$') → 'Invalid email'
 String? validateEmail(String? value) {
